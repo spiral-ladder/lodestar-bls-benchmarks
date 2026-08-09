@@ -1,0 +1,23 @@
+{
+  "name": "lodestar-bls-benchmarks",
+  "version": "0.1.0",
+  "description": "BLS benchmark comparison: @chainsafe/lodestar-z (Zig) vs @chainsafe/blst (Rust/napi-rs)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "benchmark --local 'src/*.test.ts'"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "author": "ChainSafe Systems",
+  "license": "MIT",
+  "packageManager": "pnpm@10.24.0",
+  "devDependencies": {
+    "@chainsafe/benchmark": "^2.0.1",
+    "@chainsafe/blst": "^2.2.0",
+    "@chainsafe/lodestar-z": "^0.1.2",
+    "@types/node": "^25.0.9",
+    "typescript": "^5.9.2"
+  }
+}
