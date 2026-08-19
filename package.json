@@ -5,7 +5,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bench": "benchmark --local 'src/*.test.ts'"
+    "bench": "benchmark --local 'src/*.test.ts'",
+    "repro:aggregate-signatures": "node --expose-gc src/aggregateSignatures.repro.mjs ../lodestar-z"
   },
   "engines": {
     "node": ">=22.18.0"

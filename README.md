@@ -25,6 +25,14 @@ pnpm i
 pnpm bench
 ```
 
+Run the focused comparison of checked Lodestar-z, unchecked Lodestar-z, and `@chainsafe/blst`:
+
+```bash
+pnpm repro:aggregate-signatures
+```
+
+Build `../lodestar-z/zig-out/lib/bindings.node` first. The repro uses deterministic inputs, rotates execution order, takes median samples, and reports fitted type-check overhead.
+
 ## Sample output
 
 On a MacBook M2 Pro:
