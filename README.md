@@ -133,3 +133,25 @@ On a MacBook M2 Pro:
     ✔ asyncAggregateWithRandomness lodestar-z  128 sets                   111.4787 ops/s    8.970325 ms/op        -          5 runs   1.85 s
     ✔ asyncAggregateWithRandomness @chainsafe/blst  128 sets              113.5739 ops/s    8.804841 ms/op        -          5 runs   1.87 s
 ```
+
+For aggregate signatures only:
+
+```text
+src/aggregateSignatures.repro.test.ts
+  aggregateSignatures checked vs unchecked
+    ✔ aggregateSignatures lodestar-z checked  1 sigs                       1184834 ops/s    844.0000 ns/op   x1.017     831835 runs   1.13 s
+    ✔ aggregateSignatures lodestar-z unchecked  1 sigs                     1250000 ops/s    800.0000 ns/op   x1.038     316517 runs  0.404 s
+    ✔ aggregateSignatures @chainsafe/blst  1 sigs                          1250000 ops/s    800.0000 ns/op   x1.124    1141942 runs   1.52 s
+    ✔ aggregateSignatures lodestar-z checked  8 sigs                      76213.70 ops/s    13.12100 us/op   x1.112     147246 runs   2.03 s
+    ✔ aggregateSignatures lodestar-z unchecked  8 sigs                    80083.29 ops/s    12.48700 us/op   x1.091      84495 runs   1.11 s
+    ✔ aggregateSignatures @chainsafe/blst  8 sigs                         82230.08 ops/s    12.16100 us/op   x1.000     102764 runs   1.31 s
+    ✔ aggregateSignatures lodestar-z checked  32 sigs                     24752.48 ops/s    40.40000 us/op   x1.004      14546 runs  0.606 s
+    ✔ aggregateSignatures lodestar-z unchecked  32 sigs                   26222.63 ops/s    38.13500 us/op   x1.005       7544 runs  0.303 s
+    ✔ aggregateSignatures @chainsafe/blst  32 sigs                        25861.85 ops/s    38.66700 us/op   x1.009      10024 runs  0.404 s
+    ✔ aggregateSignatures lodestar-z checked  128 sigs                    6467.594 ops/s    154.6170 us/op   x1.013       1606 runs  0.303 s
+    ✔ aggregateSignatures lodestar-z unchecked  128 sigs                  6926.791 ops/s    144.3670 us/op   x1.012       1707 runs  0.303 s
+    ✔ aggregateSignatures @chainsafe/blst  128 sigs                       6946.422 ops/s    143.9590 us/op   x0.999       1741 runs  0.303 s
+    ✔ aggregateSignatures lodestar-z checked  256 sigs                    3216.189 ops/s    310.9270 us/op   x1.024       1299 runs  0.510 s
+    ✔ aggregateSignatures lodestar-z unchecked  256 sigs                  3413.226 ops/s    292.9780 us/op   x0.984       1722 runs  0.611 s
+    ✔ aggregateSignatures @chainsafe/blst  256 sigs                       3474.551 ops/s    287.8070 us/op   x1.001       1051 runs  0.407 s
+```
