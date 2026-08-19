@@ -18,20 +18,43 @@ Extracted from [`bindings/perf/blst.test.ts`](https://github.com/ChainSafe/lodes
 
 ## Usage
 
-Requires Node.js >= 22.18.
+The full benchmark compares the installed packages. It requires Node.js 22.18 or newer and pnpm 10.
 
 ```bash
-pnpm i
+pnpm install
 pnpm bench
 ```
 
-Run the focused comparison of checked Lodestar-z, unchecked Lodestar-z, and `@chainsafe/blst`:
+## Checked versus unchecked signature aggregation
+
+The focused repro compares these implementations:
+
+1. Lodestar-z with N-API class type-tag checks.
+2. Lodestar-z without N-API class type-tag checks.
+3. `@chainsafe/blst`.
+
+The unchecked function is in Lodestar-z commit [`4af6cfab`](https://github.com/ChainSafe/lodestar-z/commit/4af6cfab79a3b1a150bd19af23ecd709e9877e0e). Use that commit and keep both repositories in the same parent directory:
+
+```text
+workspace/
+  lodestar-z/
+  lodestar-bls-benchmarks/
+```
+
+Install Zig 0.16.0, Node.js 22.18 or newer, and pnpm 10. Then run these commands:
 
 ```bash
+cd workspace/lodestar-z
+jj git fetch
+jj new 'bing/aggregate-signatures-repro@origin'
+zig build build-lib:bindings -Doptimize=ReleaseSafe -Dpreset=mainnet
+
+cd ../lodestar-bls-benchmarks
+pnpm install
 pnpm repro:aggregate-signatures
 ```
 
-Build `../lodestar-z/zig-out/lib/bindings.node` first. The repro uses deterministic inputs, rotates execution order, takes median samples, and reports fitted type-check overhead.
+The repro reads `../lodestar-z/zig-out/lib/bindings.node`. It verifies that all three implementations produce the same aggregate. It then uses deterministic inputs, rotates execution order, takes median samples, and reports fitted type-check overhead.
 
 ## Sample output
 
