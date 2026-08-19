@@ -5,8 +5,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bench": "benchmark --local 'src/*.test.ts'",
-    "repro:aggregate-signatures": "node --expose-gc src/aggregateSignatures.repro.mjs ../lodestar-z"
+    "bench": "GITHUB_REF=refs/heads/main benchmark 'src/blst.test.ts' --local=benchmark_data",
+    "repro:aggregate-signatures": "GITHUB_REF=refs/heads/main benchmark 'src/aggregateSignatures.repro.test.ts' --local=benchmark_data"
   },
   "engines": {
     "node": ">=22.18.0"

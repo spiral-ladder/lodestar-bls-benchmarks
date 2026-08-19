@@ -54,7 +54,7 @@ pnpm install
 pnpm repro:aggregate-signatures
 ```
 
-The repro reads `../lodestar-z/zig-out/lib/bindings.node`. It verifies that all three implementations produce the same aggregate. It then uses deterministic inputs, rotates execution order, takes median samples, and reports fitted type-check overhead.
+The repro reads `../lodestar-z/zig-out/lib/bindings.node` directly. It verifies that all three implementations produce the same aggregate. It then runs all three through `@chainsafe/benchmark` with deterministic inputs.
 
 ## Sample output
 
